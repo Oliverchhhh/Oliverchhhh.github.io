@@ -12,14 +12,15 @@ function mdInline(text) {
 
 // ── Theme ──────────────────────────────────────────────────────────────────
 function initTheme() {
-  const saved = localStorage.getItem('theme');
+  let saved;
+  try { saved = localStorage.getItem('theme'); } catch { /* Storage may be unavailable on file: URLs. */ }
   const sys   = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   applyTheme(saved || sys);
 }
 
 function applyTheme(t) {
   document.documentElement.setAttribute('data-theme', t);
-  localStorage.setItem('theme', t);
+  try { localStorage.setItem('theme', t); } catch { /* The in-page toggle still works. */ }
   const btn = document.getElementById('themeBtn');
   if (btn) btn.textContent = t === 'dark' ? '☀' : '☾';
 }
@@ -40,19 +41,20 @@ const PAGES = [
 function buildNav(active) {
   const nav = document.getElementById('mainNav');
   if (!nav) return;
+  const home = active === 'index.html' ? '#top' : 'index.html';
   nav.innerHTML = `
     <div class="container">
       <div class="nav-inner">
-        <a class="nav-brand" href="index.html">${CONFIG.name}</a>
+        <a class="nav-brand" href="${home}">${CONFIG.name}</a>
         <div class="nav-links">
           ${PAGES.map(p =>
-            `<a href="${p.href}"${p.blank ? ' target="_blank" rel="noopener"' : ''}${p.href === active ? ' class="active"' : ''}>${p.label}</a>`
+            `<a href="${p.href === 'index.html' ? home : p.href}"${p.blank ? ' target="_blank" rel="noopener"' : ''}${p.href === active ? ' class="active" aria-current="page"' : ''}>${p.label}</a>`
           ).join('')}
           <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Toggle theme">☾</button>
         </div>
       </div>
     </div>`;
-  applyTheme(localStorage.getItem('theme') || 'light');
+  initTheme();
 }
 
 // ── SVG icons ──────────────────────────────────────────────────────────────
@@ -75,7 +77,6 @@ const LINK_ICONS = {
 // ── Home page ──────────────────────────────────────────────────────────────
 function buildHome() {
   buildNav('index.html');
-  document.title = CONFIG.name;
   renderProfile();
   renderAboutMe();
   renderNews();
@@ -87,6 +88,7 @@ function renderProfile() {
   const el = document.getElementById('profile');
   if (!el) return;
 
+  const canonical = document.querySelector('link[rel="canonical"]')?.href;
   const socials = Object.entries(CONFIG.social)
     .filter(([, v]) => v)
     .map(([k, v]) => {
@@ -94,58 +96,119 @@ function renderProfile() {
         email: 'Email', github: 'GitHub', scholar: 'Scholar',
         twitter: 'Twitter', linkedin: 'LinkedIn', orcid: 'ORCID', homepage: 'Website',
       };
-      const href = k === 'email' ? `mailto:${v}` : v;
-      return `<a class="social-link" href="${href}"${k !== 'email' ? ' target="_blank" rel="noopener"' : ''}>
+      const isHome = k === 'homepage' && new URL(v, document.baseURI).href === canonical;
+      const href = isHome ? '#top' : k === 'email' ? `mailto:${v}` : v;
+      return `<a class="social-link" href="${href}"${!isHome && k !== 'email' ? ' target="_blank" rel="noopener"' : ''}>
         ${ICONS[k] || ''}${labels[k] || k}</a>`;
     }).join('');
 
   el.innerHTML = `
-    <img class="avatar" src="${CONFIG.avatar}" alt="${CONFIG.name}"
-      onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(CONFIG.name)}&size=152&background=c2410c&color=fff'">
+    <img class="avatar" src="${CONFIG.avatarSmall || CONFIG.avatar}" alt="${CONFIG.name}"
+      width="152" height="152" fetchpriority="high"
+      onerror="this.onerror=null;this.src=CONFIG.avatar">
     <h1 class="profile-name">${CONFIG.name}</h1>
     <p class="profile-title">${CONFIG.title}</p>
     <p class="profile-inst">${CONFIG.institution.replace(/\n/g, '<br>')}</p>
     <div class="social-links">${socials}</div>`;
 }
 
+// Only the homepage omits the external Markdown bundle. Its trusted data
+// uses inline links, emphasis and HTML. Blog pages still use full Marked.
+function homeInline(text) {
+  if (typeof marked !== 'undefined') return mdInline(text);
+  return text
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+}
+
 function renderAboutMe() {
   const el = document.getElementById('aboutMe');
   if (!el) return;
-  el.innerHTML = md(CONFIG.bio);
+  el.innerHTML = CONFIG.bio.split(/\n\n+/).map(p => `<p>${homeInline(p)}</p>`).join('');
 }
 
 function renderNews() {
   const el = document.getElementById('newsList');
-  if (!el) return;
-  el.innerHTML = NEWS.map(n =>
-    `<li class="news-item">
-      <span class="news-date">${n.date}</span>
-      <span>${mdInline(n.text)}</span>
-    </li>`
-  ).join('');
+  const toggle = document.getElementById('newsToggle');
+  if (!el || !toggle) return;
+  const latest = NEWS.slice(0, 3);
+  function update(expanded) {
+    el.innerHTML = (expanded ? NEWS : latest).map(n =>
+      `<li class="news-item">
+        <time class="news-date" datetime="${n.date}">${n.date}</time>
+        <span>${homeInline(n.text)}</span>
+      </li>`
+    ).join('');
+    toggle.setAttribute('aria-expanded', String(expanded));
+    toggle.textContent = expanded ? 'Show less' : 'Show all news';
+  }
+  toggle.hidden = NEWS.length <= latest.length;
+  toggle.onclick = () => update(toggle.getAttribute('aria-expanded') !== 'true');
+  update(false);
 }
 
 function renderVisitorSection() {
-  const mapEl = document.getElementById('visitorMap');
-  const luEl  = document.getElementById('lastUpdated');
-
-  if (mapEl) {
-    if (CONFIG.clustrmaps) {
-      const s = document.createElement('script');
-      s.type = 'text/javascript';
-      s.id   = 'mapmyvisitors';
-      s.src  = `//mapmyvisitors.com/map.js?d=${CONFIG.clustrmaps}&cl=ffffff&w=a`;
-      mapEl.innerHTML = '';
-      mapEl.appendChild(s);
-    } else {
-      mapEl.innerHTML = `<p class="map-hint">
-        Set <code>clustrmaps</code> in <code>data/config.js</code> to show visitor map
-        — see README for registration steps.
-      </p>`;
-    }
+  const host = document.getElementById('visitorMap');
+  if (!host) return;
+  if (!CONFIG.clustrmaps) {
+    host.closest('section').hidden = true;
+    return;
   }
-
-  if (luEl) luEl.textContent = `updated ${CONFIG.lastUpdated}`;
+  const box = host.parentElement;
+  const hint = box.querySelector('.map-hint');
+  const offline = 'Connect to the internet to see visitor locations.';
+  let loaded = false, pending = false, timer;
+  const watch = new MutationObserver(check);
+  function check() {
+    if (loaded) return;
+    const surface = host.querySelector('iframe,canvas,svg,.leaflet-container');
+    const picture = Array.from(host.querySelectorAll('img')).find(img => img.naturalWidth > 50);
+    if (!surface && !picture) return;
+    loaded = true;
+    pending = false;
+    clearTimeout(timer);
+    watch.disconnect();
+    box.classList.add('has-map');
+    window.removeEventListener('online', load);
+  }
+  function unavailable() {
+    if (loaded) return;
+    clearTimeout(timer);
+    pending = false;
+    hint.textContent = navigator.onLine ? 'Visitor locations are temporarily unavailable.' : offline;
+  }
+  function load() {
+    if (pending || loaded) return;
+    if (navigator.onLine === false) {
+      hint.textContent = offline;
+      return;
+    }
+    pending = true;
+    hint.textContent = 'Loading visitor locations…';
+    const script = document.createElement('script');
+    script.id = 'mapmyvisitors';
+    script.async = true;
+    script.src = 'https://mapmyvisitors.com/map.js?d=' + encodeURIComponent(CONFIG.clustrmaps) + '&cl=ffffff&w=a';
+    script.onerror = unavailable;
+    script.onload = check;
+    timer = setTimeout(unavailable, 12000);
+    host.replaceChildren(script);
+  }
+  host.addEventListener('load', check, true);
+  host.addEventListener('error', event => {
+    if (event.target.matches('img,iframe')) unavailable();
+  }, true);
+  watch.observe(host, {childList: true, subtree: true});
+  window.addEventListener('online', load);
+  if ('IntersectionObserver' in window) {
+    const near = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      near.disconnect();
+      load();
+    }, {rootMargin: '650px 0px'});
+    near.observe(box);
+  } else load();
 }
 
 // ── Publications ───────────────────────────────────────────────────────────

@@ -3,49 +3,168 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Personal academic homepage">
-  <title>Home</title>
+  <title>Chen Hui (陈辉) — Robot Learning at Zhejiang University</title>
+  <meta name="description" content="Chen Hui (Hui Chen, 陈辉) studies robot learning at Zhejiang University. Explore research on visual representations of motion and generalization in legged locomotion.">
+  <link rel="canonical" href="https://oliverchhhh.github.io/">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Chen Hui (陈辉) — Robot Learning at Zhejiang University">
+  <meta property="og:description" content="Research on learning robot motion from images and training legged robots to adapt to new physical conditions.">
+  <meta property="og:url" content="https://oliverchhhh.github.io/">
+  <meta property="og:image" content="https://oliverchhhh.github.io/assets/img/avatar.jpg">
+  <meta property="og:image:alt" content="Chen Hui’s illustrated portrait">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Chen Hui",
+    "givenName": "Hui",
+    "familyName": "Chen",
+    "alternateName": ["陈辉", "Hui Chen"],
+    "url": "https://oliverchhhh.github.io/",
+    "image": "https://oliverchhhh.github.io/assets/img/avatar.jpg",
+    "sameAs": ["https://github.com/Oliverchhhh"],
+    "affiliation": {"@type": "CollegeOrUniversity", "name": "Zhejiang University", "url": "https://www.zju.edu.cn/"},
+    "knowsAbout": ["Robot learning", "Visual representations", "Legged locomotion", "Domain randomization"]
+  }
+  </script>
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="preload" href="assets/models/panda.bin" as="fetch" crossorigin>
+  <script defer src="assets/js/panda.js"></script>
 </head>
-<body>
+<body id="top">
 
-<header class="nav" id="mainNav"></header>
+<!-- Keep these initial links and profile text accessible before scripts run. -->
+<nav class="nav" id="mainNav" aria-label="Main">
+  <div class="container">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#top">Chen Hui(陈辉)</a>
+      <div class="nav-links">
+        <a href="#top" class="active" aria-current="page">Home</a>
+        <a href="publications.html">Publications</a>
+        <a href="blog.html">Blog</a>
+        <a href="friends.html">Friends</a>
+        <a href="files/cv.pdf" target="_blank" rel="noopener">CV</a>
+      </div>
+    </div>
+  </div>
+</nav>
 
 <main class="container page-content">
   <div class="home-grid">
+    <aside id="profile" class="profile-card">
+      <img class="avatar" src="assets/img/avatar-small.webp" width="152" height="152" alt="Chen Hui(陈辉)" fetchpriority="high"
+           onerror="this.onerror=null;this.src='assets/img/avatar.jpg'">
+      <h1 class="profile-name">Chen Hui(陈辉)</h1>
+      <p class="profile-title">M.S. Student</p>
+      <p class="profile-inst">College of Computer Science and Technology<br>Zhejiang University</p>
+      <div class="social-links">
+        <a href="mailto:2273369951@qq.com" class="social-link">Email</a>
+        <a href="https://github.com/Oliverchhhh" class="social-link">GitHub</a>
+        <a href="#top" class="social-link">Website</a>
+      </div>
+    </aside>
 
-    <!-- Left: sticky profile card -->
-    <aside id="profile" class="profile-card"></aside>
-
-    <!-- Right: about + news + visitor map -->
     <div class="home-right">
-
       <h2 class="section-title">About Me</h2>
-      <div id="aboutMe" class="about-me"></div>
+      <div id="aboutMe" class="about-me">
+        <p>I am an incoming Master's student in the <a href="http://www.cs.zju.edu.cn/">College of Computer Science and Technology</a>, <a href="https://www.zju.edu.cn/">Zhejiang University</a>. My goal is to contribute to achieving general-purpose robotics, as depicted in <em>I, Robot</em>.</p>
+      </div>
 
-      <h2 class="section-title">News</h2>
-      <ul id="newsList" class="news-list"></ul>
+      <figure id="penbot" aria-label="Franka Emika Panda handwriting simulation" hidden>
+        <div class="plotter-stage">
+          <canvas tabindex="0" role="img" aria-label="A simulated Franka Emika Panda writes Chen Hui. Drag or use arrow keys to rotate, and Home to reset the view.">A simulated Franka Emika Panda writes Chen Hui.</canvas>
+          <div class="plotter-view">
+            <span data-hint>Drag to rotate</span>
+            <button type="button" data-view title="Reset camera" aria-label="Reset camera view" hidden>Reset view</button>
+          </div>
+        </div>
+        <figcaption>
+          <span class="plotter-model">Franka Emika Panda</span>
+          <div class="plotter-playback">
+            <button type="button" data-play aria-label="Play" title="Play">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M7 4.4v15.2L20 12z"/>
+              </svg>
+            </button>
+            <button type="button" data-start aria-label="Replay from beginning" title="Replay from beginning">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5v6h6M4.1 10.5A8.2 8.2 0 1 1 5 16"/></svg>
+            </button>
+            <input type="range" min="0" max="1000" value="0" aria-label="Handwriting progress">
+            <button type="button" data-speed title="Change speed" aria-label="Change speed, currently 1 times">1×</button>
+          </div>
+        </figcaption>
+      </figure>
 
-      <!-- Visitor map — no heading, just map + one counter line -->
-      <div class="map-container" id="visitorMap"></div>
-      <p class="visitor-counter">
-        <span id="busuanzi_value_site_uv">–</span> unique visitors ·
-        <span id="busuanzi_value_site_pv">–</span> total views ·
-        <span id="lastUpdated"></span>
-      </p>
+      <section class="selected-research" aria-labelledby="selectedTitle">
+        <h2 class="section-title" id="selectedTitle">Selected Research</h2>
+        <ul id="pubList" class="research-list" role="list">
+          <li>
+            <h3><strong>HORIZON</strong>: Recoverability-Governed Curriculum for Physical-Domain Scaling</h3>
+            <p class="research-authors"><span>Chenhao Bai</span>, <span>Liqin Lu</span>, <span>Kaijun Wang</span>, <strong>Hui Chen</strong>, <span>Jin-Chuan Shi</span>, <span>Yuyang Liu</span>, <span>Hao Chen</span>, <span>Chunhua Shen</span></p>
+            <p class="research-meta">
+              <span>Under Review · 2026</span>
+              <a href="https://horizon-2026.netlify.app/" aria-label="HORIZON project page" target="_blank" rel="noopener">Project page</a>
+            </p>
+          </li>
+          <li>
+            <h3><strong>StaMo</strong>: Unsupervised Learning of Generalizable Robot Motion from Compact State Representation</h3>
+            <p class="research-authors"><span>Mingyu Liu<sup title="Equal contribution" aria-label="equal contribution">†</sup></span>, <span>Jiuhe Shu<sup title="Equal contribution" aria-label="equal contribution">†</sup></span>, <strong>Hui Chen</strong>, <span>Zeju Li</span>, <span>Canyu Zhao</span>, <span>Jiange Yang</span>, <span>Shenyuan Gao</span>, <span>Hao Chen</span>, <span>Chunhua Shen</span></p>
+            <p class="research-meta">
+              <span><em>CVPR 2026</em> · Highlight</span>
+              <a href="https://aim-uofa.github.io/StaMo/" aria-label="StaMo project page" target="_blank" rel="noopener">Project page</a>
+            </p>
+          </li>
+        </ul>
+      </section>
 
+      <div class="home-updates">
+        <section class="home-news" aria-labelledby="newsTitle">
+          <h2 class="section-title" id="newsTitle">News</h2>
+          <ul id="newsList" class="news-list">
+            <li class="news-item"><time class="news-date" datetime="2026-08">2026-08</time><span>In the coming year, I will be conducting teaching assistance at a junior high school in Xinjiang Uyghur Autonomous Region. If you have a passion for public welfare and wish to contribute your efforts (by donating items, money, or participating in online or offline talks), please feel free to contact me.</span></li>
+            <li class="news-item"><time class="news-date" datetime="2026-06">2026-06</time><span>Migrated the visitor map to MapMyVisitors (the old ClustrMaps domain died); sadly the previous visitor data was lost — details in the <a href="https://github.com/Oliverchhhh/Oliverchhhh.github.io#-whats-new">README</a>.</span></li>
+            <li class="news-item"><time class="news-date" datetime="2026-06">2026-06</time><span>Added a <a href="https://oliverchhhh.github.io/friends.html">Friends</a> page to the site — feel free to exchange links!</span></li>
+          </ul>
+          <button id="newsToggle" type="button" aria-controls="newsList" aria-expanded="false" hidden>Show all news</button>
+        </section>
+
+        <section class="visitor-section" aria-labelledby="visitorTitle">
+          <h2 class="section-title" id="visitorTitle">Visitor Map</h2>
+          <div class="map-container">
+            <div id="visitorMap" class="map-host"></div>
+            <!-- Natural Earth land at 1:110m via world-atlas. Basemap only, no simulated visitors.
+  Copyright 2013-2019 Michael Bostock
+
+  Permission to use, copy, modify, and/or distribute this software for any purpose
+  with or without fee is hereby granted, provided that the above copyright notice
+  and this permission notice appear in all copies.
+
+  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+  REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+  FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+  INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+  OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+  TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+  THIS SOFTWARE.
+            -->
+            <div class="map-fallback">
+              <svg viewBox="0 0 1800 760" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M561 704l7 3l7 1l-3 3h-4l-3 -2l-1 3l-5 1l-5 -1l-4 -1l-5 -1l-6 -3l-5 -2l-7 -6l4 1l7 4l6 1l3 -2l2 -3l4 -2h4l2 3l2 3zM607 690l4 3l-1 2l-7 1l-2 -2l-4 2l-3 -2l6 -3l4 2l3 -3zM1251 684h-7v-3v-2l1 -1l3 2h5v1l-2 3zM1627 639l5 2l3 -1l3 -1h3l1 6l-2 2v4l-2 -1l-4 3h-1h-3l-3 -5l-1 -3l-2 -4v-2h3zM1765 640l1 2l4 -2l1 2v2l-2 2l-3 4l-2 2l1 2h-3l-5 2l-1 3l-3 6l-4 2l-2 1h-5l-3 -2h-6v-2l2 -3l7 -5l3 -1l3 -2l5 -3l3 -2l2 -4l2 -1v-3l4 -3l1 3zM1773 616l4 5v-3l2 1l1 4l4 1l3 1l3 -2h3l-2 5l-1 3h-4l-1 1v2l-1 1l-1 3l-3 3l-4 2l-1 -1l-2 -1l3 -4l-2 -2l-5 -2v-2l4 -2l1 -4l-1 -3l-2 -3l1 -1l-3 -2l-4 -5l-2 -3l2 -1l3 3l4 1l1 5zM1736 546l-2 1l-3 -1l-4 -3l-3 -2l-3 -4l-1 -1h2l3 1l2 2l2 1l4 3l3 3zM1792 522l2 1l-1 3h-3h-3l-1 -2l2 -2l3 1l1 -1zM1800 518l-3 1l-3 1l-1 -2l2 -1h2l3 -2zM0 515h1l-1 3zM1739 517l-1 1l-2 -2v-2l3 3zM1736 510v4l-1 -1h-1l-1 -1v-4l3 2zM1150 503l1 6l1 2v3l-1 1l-2 -3l-1 2l1 3v2l-2 2v4l-2 6l-2 6l-3 10l-2 7l-3 6l-4 1l-4 2l-3 -1l-4 -2l-1 -3l-1 -4l-1 -4l-1 -4l1 -3l2 -1v-2l3 -4v-3l-1 -2l-1 -3v-5l2 -3v-3h3l3 -1l1 -1h3l2 -3l5 -3l1 -3l-1 -2l2 1l3 -4v-3l2 -2l2 2l1 2l1 4zM1618 504l2 4l3 -2l1 2l3 2l-1 2l1 4l1 3l1 1l2 4l-1 2l2 4l5 2l4 3l3 2v1l2 3l2 6l2 -1l2 2l2 -1l1 5l3 3l2 2l4 4l2 4v3l-1 3l3 5v4l-1 2l-2 5v3l-1 3l-2 5l-3 2l-2 4l-2 3l-1 4l-2 2l-2 4v4v1l-3 2h-5l-5 2l-2 2l-3 2l-5 -2l-3 -1l1 -3l-3 1l-4 4l-4 -1l-3 -1h-3l-5 -2l-3 -3l-1 -4l-1 -2l-3 -2l-4 -1l1 -2l-1 -4l-2 3l-5 1l3 -2l1 -3l1 -3v-4l-4 5l-3 1l-2 4l-4 -2v-2l-3 -4l-3 -2l1 -1l-6 -3h-4l-4 -3l-9 1l-7 2l-5 1h-5l-6 3l-4 1l-1 2l-2 2l-4 1h-3l-5 -1l-3 1h-4l-3 3l-1 -1l-2 2l-3 1h-4h-3l-5 -3l-3 -1v-3l3 -1l1 -1l-1 -1l1 -4l-1 -3l-2 -5l-1 -3v-3l-2 -3v-1l-2 -2l-1 -4l-3 -4v-2l2 2l-2 -5l3 2l1 1v-2l-2 -4l-1 -2l-1 -1l1 -3l1 -1v-3v-3l2 -3v4l2 -4l4 -2l3 -2l4 -1l2 -1l1 1l4 -2l3 -1l1 -1h1h3l5 -2l3 -2l1 -2l3 -3v-2l1 -3l3 -4l2 4l2 -1l-1 -2l1 -2l2 1l1 -4l3 -3l1 -2h2v-2l3 1v-2h2l2 -1l4 2l3 3h3l3 1l-1 -3l2 -4l3 -1l-1 -1l2 -3l3 -2l3 1l4 -1v-3l-4 -2h3l3 1l3 2l4 1h1l3 1l3 -1h2l1 -1l3 3l-2 2l-1 2l-2 1v2l-1 2l-2 3v1l4 3l4 1l3 2l4 3h1l3 1v2l5 2l3 -2l1 -3l1 -2l1 -3l2 -4l-1 -2v-2v-3v-3l1 -1l-1 -2l2 -3l1 -2v-2l2 -2l1 3v3l2 1v2l2 2v3v2zM1711 487l1 2h-3l-2 -3l3 1h1zM1504 486h-3l-6 -3l5 -1l2 1l2 2v1zM1704 484h-2h-3l-1 -1l1 -2l3 1l1 1l1 1zM1708 483v1l-4 -4l-1 -3h2l1 4l2 2zM1522 486l-4 1l-1 -1l1 -2l2 -3l5 -2v-1l5 -1h3l2 -1l2 1l-2 1l-5 3l-5 1l-3 4zM1489 475l2 2l3 -1l2 3l-6 1h-4h-2l1 -3h3l1 -2zM1515 475l-1 3l-8 2l-6 -1v-2l4 -1l3 2l3 -1l5 -2zM1699 477l1 1l-4 -2l-3 -2l-2 -2h1l2 1l4 2l1 2zM1688 472h-1l-2 -1l-3 -2l1 -1l3 2l2 2zM1443 469h10l1 -2l9 3l2 3l7 1l7 3l-6 2l-6 -2h-4h-5l-5 -1l-6 -2l-4 -1l-2 1l-9 -2l-1 -2l-4 -1l3 -5l6 1l4 2h2l1 2zM1574 466l-3 3v-3v-2l1 -2l2 2v2zM1679 469l-1 1l-2 -2l-2 -3l-1 -4v-1l1 2l1 1l3 3l2 2l-1 1zM1660 462l-3 1v1l-3 1l-3 2h-2l-5 -2l-2 -1v-2l4 1h3l1 -3h1v3l3 -1l1 -1l3 -2v-3h3l1 1v2l-2 3zM1536 452l-2 2l-3 -1l-1 -2h5l1 1zM1552 450l2 4l-4 -2h-4h-3h-3l1 -3h6l5 1zM1666 457l-2 2l-1 -3l-1 -2l-2 -2l-3 -2l-4 -1l2 -2l2 2l2 1l2 1l2 2l2 2l1 2zM1571 441l1 8l5 3l4 -5l6 -3h5l4 1l4 2l5 1l9 3l9 3l3 3l3 2l1 3l8 3l1 3l-4 1l1 3l4 3l4 6l3 -1l-1 3h4l-1 1l5 2l-1 2h-3l-1 -1l-4 -1h-5l-4 -4l-3 -2l-3 -5l-6 -2l-5 2l-3 1l1 4l-4 2l-3 -1h-5l-4 -5l-5 -1l-2 2h-6l2 -4l3 -1l-1 -6l-2 -4l-10 -4l-4 -1l-8 -4l-1 2l-2 1l-1 -2v-2l-4 -3l5 -2h4l-1 -1h-7l-2 -3l-4 -1l-2 -2l6 -2l3 -1l8 2l1 2zM1526 428l-4 5l-4 1l-4 -1h-9l-4 1l-1 4l5 4l2 -2l10 -2l-1 2h-2l-2 3l-4 2l4 6l-1 2l5 5v4l-3 1l-2 -2l3 -4l-5 2l-2 -1l1 -2l-4 -3l1 -5l-3 2v5v8h-3l-2 -1l1 -5l-1 -5h-2l-1 -3l2 -3l1 -4l2 -8l1 -2l4 -4l4 2l7 1l5 -1l5 -3l1 1zM1543 429v5l-2 -1l-1 3l2 3h-2l-2 -3l-1 -6l1 -4l2 -2v3h3v2zM1429 464h-5l-5 -4l-6 -4l-2 -3l-4 -4l-2 -4l-4 -7l-5 -4l-1 -4l-2 -4l-5 -3l-2 -5l-4 -2l-5 -6l-1 -2h4l7 1l5 5l4 3l2 2l5 6h5l4 3l3 4l4 2l-2 5l3 1h2l1 4l1 3h4l3 3l-2 7v7zM1489 426l6 4l-6 1l-2 3l1 5l-5 3v5l-2 8l-1 -2l-6 3l-2 -4h-3l-3 -1l-6 1l-1 -2h-4h-4l-1 -7l-2 -1l-3 -5v-4v-5l3 -3l4 2l4 -1l1 -4l2 -1l6 -2l4 -3l2 -4l2 -2l4 -2l4 -4l3 -4h2l2 3v2l4 1l4 2v2h-4l1 3l-4 1l-2 5l3 5l-1 2zM1532 393v3l1 3l-2 5l-2 -5l-2 2l1 4l-1 2l-6 -3l-1 -3l1 -3l-3 -2l-2 2h-2l-4 3v-2l2 -4l3 -2l2 -1l2 2l4 -2l1 -2h3v-4l4 3l1 2v2zM1306 404l-4 1l-3 -4l-1 -7l3 -8l3 3l3 3l2 5l-1 6l-2 1zM595 384l-4 1h-1l2 -2v-2h2h2l-1 3zM1520 384l-2 1l-1 3l-2 2l-3 -4l1 -1l1 -1l1 -3l2 -1v4l3 -5v5zM1493 388l-7 5l2 -3l4 -3l3 -4l3 -5v4l-3 3l-2 3zM1509 376l3 1h4v2l-3 2l-3 2v-3v-2l-1 -2zM1528 374l1 6l-4 -2v2l1 3l-2 1v-3h-2v-3h2v-2l-3 -4h5l2 2zM1508 370l-2 4l-2 -3l-2 -3h4l2 2zM1507 342l3 2l1 -1l1 1l-1 2l2 4l-2 4l-3 1v4l1 4l2 1l3 -1l6 3l-1 3l2 1l-1 2l-4 -2l-1 -3l-2 2l-3 -3l-4 1l-3 -1v-2l2 -2l-2 -1v2l-3 -3v-2l-1 -5l2 2l1 -8l2 -5h3zM572 344l-1 1h-4h-3v-2l1 -1h4l2 1l1 1zM515 346h-1h-3l-3 -2l1 -1l2 -1l1 1h4l2 1l1 2h-4zM537 336h4h1h4l3 1h1l1 2l3 -1v2h2l2 2l-1 2l-3 -1h-2h-2l-1 1h-2v-1l-2 1l-2 3l-1 -1l-1 -1l-3 -1h-2h-3l-3 1l-2 -2v-1h5l4 1l1 -1l-2 -3v-1l-3 -1l1 -2l3 1zM1452 342l-5 2l-4 -2v-4l3 -2l5 -2l3 1l1 2l-2 2l-1 3zM122 340h-2v-2v-2l1 -1l-1 -1h1l2 1h1l1 1l1 1v1l-2 1l-2 1zM120 332h-2l-1 -1h-1v-1h1h2l1 1v1zM116 329v1h-3l1 -1h2zM112 328l-1 1l-2 -1v-1l1 -1v1l2 1zM103 325v1l-2 -1v-1h1h1v1zM502 321l2 2l4 -1l2 2l4 3l3 2h2l3 1v1l3 1l4 2v1h-4l-3 1l-4 -1l-7 1l4 -3l-2 -1l-4 -1l-1 -1l-2 -3h-2l-5 -1l-2 -1l-6 -1l-2 -1l2 -1h-5l-3 2h-3v1l-3 1h-2l3 -2l1 -2l2 -1l3 -1h3l2 -1h4h4l5 2zM512 316h-1l-1 -2l-2 -2l1 -3h2l1 4v3zM1506 321l-2 4l-3 -4v-4l2 -5l4 -3l3 1l-1 3l-3 8zM511 302l-6 1v-2h2h4v1zM515 302l-1 4l-1 -1v-3l-2 -2l4 2zM1573 264l1 2l-3 3l-2 -2l-3 2l-1 2l-3 -1v-2l3 -3h2l3 -2l3 1zM1073 257l-4 2l1 1l-5 2l-3 -1l-1 -2h3l1 -1h3l5 -1zM1019 256l2 2h4h4v1l2 -1v2h-7l-6 -1l1 -3zM978 244l-2 4l1 1l-1 3l-4 -2l-3 -1l-7 -2l1 -3l6 1l5 -1h4zM946 229l3 3l-1 7h-2l-2 1l-2 -1v-6l-1 -3l3 1l2 -2zM1605 249l-2 4l1 3l-3 3l-6 3h-9l-7 6l-3 -2l-1 -4l-8 1l-6 2l-6 1l5 3l-3 9l-4 2l-2 -2l1 -5l-3 -1l-2 -3l5 -2l2 -3l5 -3l4 -3l10 -2l5 1l6 -9l3 3l7 -5l3 -2l3 -6l-1 -6l3 -3l5 -1l3 7l-1 4l-4 5v5zM948 224l-2 4l-2 -1l-1 -3l1 -2l3 -2l1 4zM1620 214l3 1l4 -2l1 6l-8 1l-4 5l-8 -3l-3 5h-5l-1 -5l3 -4h5l1 -7l2 -4l6 5l4 2zM582 202l3 1h5l-3 2h-1l-7 -2l-1 -2l2 -1l2 2zM591 189l-2 1l-7 -2l-5 -2l2 -1l7 1l5 3zM282 192l-2 1l-8 -2l-2 -2l-4 -2l-1 -1l-5 -1l-2 -3v-1l5 1l4 1l4 1l2 1l2 3l5 2l2 2zM619 182l-3 4l3 -2l4 1l-2 2l4 1l3 -1l5 2l-2 3h4v2l2 3l-2 5h-3l-3 -1l1 -4l-1 -1l-6 5l-3 -1l4 -2l-5 -1h-6h-9l-1 -1l3 -2l-2 -2l4 -3l5 -8l3 -2l5 -2h2l-1 1l-3 4zM236 165l5 -1l-1 6l4 4h-2l-3 -2l-2 -2l-2 -2l-1 -2v-2l2 1zM1618 181l5 9l-7 -2l-3 8l5 5v3l-4 -3l-4 4v-4v-5v-5l1 -4v-7l-3 -5v-7l5 -2l-2 -2l2 -1l2 3l1 5v5l2 5zM866 174l-9 3l-7 -1l4 -5l-2 -5l6 -4l4 -3h4l6 3l-3 4l1 3l-4 5zM963 157l-3 4l-5 -3v-2l7 -2l1 3zM135 149l-5 2l-3 -1v-2l4 -2l3 -1h3l2 2l-4 2zM885 142l-5 5h5h5l-1 4l-5 4h6l4 7l4 1l3 5l1 2l6 1v4l-3 1l2 3l-4 2h-7l-8 2l-3 -1l-3 2l-5 -1l-3 2l-3 -1l7 -5l5 -1l-8 -1l-1 -2l5 -2l-3 -2l1 -3h8v-3l-3 -3l-6 -1l-1 -1l1 -3l-1 -1l-3 2v-4l-3 -3l2 -5l4 -4h4h6zM72 135l-3 1l-3 -1l-3 -1l5 -1l4 1v1zM504 124l-2 3l-2 -1l-2 -1l2 -2h2l2 1zM491 121l-6 3h-4l-1 -1l4 -3h7v1zM41 116l3 1h4l4 1l5 1h-1l-4 1l-3 -1l-2 -1h-5h-1v-2zM474 107l1 2l3 -1l3 1l5 2l6 2v2h4l3 1l-4 2l-8 -1l-3 -3l-4 3l-8 3l-1 -3h-7l4 -2l1 -4l2 -5l3 1zM827 103l-1 3l6 3l-7 4l-14 4l-4 1l-7 -1l-14 -2l5 -2l-11 -2l9 -1v-2l-11 -1l4 -3l7 -1l8 3l8 -2l6 1l8 -3l8 1zM521 99l-6 1l-1 -3l2 -3h5l3 1v2v1l-3 1zM1800 110l-6 2h-7l5 3l3 4l2 1v2l-1 1l-9 -1l-14 4l-5 1l-7 3l-8 3l-1 3l-7 -4l-14 4l-2 -2l-5 2h-6l-2 3l-6 5v2l6 1l-1 7h-4l-2 5l2 2l-9 2l-2 6l-7 1l-2 5l-7 5l-2 -3l-2 -8l-3 -11l3 -7l4 -3v-2l8 -1l9 -7l8 -5l9 -4l4 -7l-6 1l-3 4l-12 5l-4 -6l-13 2l-13 8l4 3l-11 2h-8l1 -4h-8l-6 2l-16 -1l-16 2l-16 10l-19 11l8 1l2 3l5 1l3 -2h6l7 6v4l-4 5v6l-3 8l-7 7l-2 3l-7 6l-6 6l-4 3l-6 3h-3l-4 -2l-6 3l-1 2h-2l-2 1l-2 2l1 4l-3 1l-1 1l-2 1l-3 1l-2 1v2l-1 1l2 1l3 2l4 6l1 3v6l-2 3l-4 1l-4 2h-5v-3l1 -3l-2 -6h3l-3 -5l-3 -1v1l-2 1v-1l-1 -1l-1 -1l1 -2h1v-1l1 -3v-1h-3l-3 -2l-7 2l-3 2l-6 2l3 -3l-1 -2l4 -3l-3 -3l-4 2l-6 4l-3 3h-5l-2 2l2 4l4 1l1 2l4 1l5 -3l5 2h3l1 2l-7 2l-3 2l-5 3l-2 3l5 3l2 5l3 5l4 4l-1 3l-3 2l2 2l2 2v4l-2 4h-2l-4 6l-4 6l-5 6l-7 5l-7 4l-5 1l-3 2l-2 -2l-3 3l-7 2l-5 1l-2 5l-3 1l-1 -4l1 -2l-6 -2l-3 1l-6 5l-5 4l-1 4l4 5l5 7l4 3l3 4l3 9l-1 9l-4 3l-6 3l-4 4l-6 5l-2 -3l1 -4l-3 -2l-5 -1l-2 -3l-2 -5l-5 -2h-4l1 -4h-5v5l-3 8l-1 4v4h3l2 5l1 4l3 3h3l3 3h1l3 3l2 4v3v2v2l1 3l1 1l2 5v2h-3l-5 -4l-6 -4l-1 -2l-3 -4v-4l-2 -3l1 -3l-2 -2l-2 -2v-3l-3 -3l-2 -2l-1 3l-1 -3v-3l2 -5l-1 -3l2 -4l-2 -3l1 -6l-2 -2l-2 -6l-1 -7l-2 -4l-3 3l-6 3h-3l-3 -1l2 -6l-1 -5l-4 -6v-2h-3l-3 -4l-2 -3v-3l-1 -2l-2 -3h-5l1 2l-2 3l-2 -1v1l-2 -1h-2l-1 2l-3 -1l-6 2v3l-3 3l-7 4l-5 5l-4 4l-5 3v2l-3 1l-4 2l-2 1l-2 3l1 7v4l-2 5v8h-2l-3 4l2 2l-5 1l-1 4l-2 1l-5 -5l-2 -6l-2 -6l-2 -2l-3 -5l-1 -6l-1 -3l-4 -7l-2 -10l-2 -6v-6l-1 -5l-7 3h-4l-6 -6l2 -2l-1 -2l-6 -4l-4 -2l-1 -3l-4 -4l-9 1h-8l-8 1l-9 -2l-5 -1l-6 -1l-2 -6l-3 -1l-3 1l-5 3l-7 -2l-5 -4l-4 -1l-4 -5l-3 -7l-3 1l-3 -2l-2 2h-3l1 2l-1 1l2 4l2 5l3 1v1l4 3v2v1v2l2 1v2l1 1v-3l1 -3l1 -1l2 2v3l-1 3l1 2h1v1l4 -1h4h3l3 -3l4 -3l3 -3l2 -2v3h-1l1 4l2 4l3 2h4l3 1l2 3l1 2h2v1l-2 3l-1 2l-2 1l-2 4h-2l-1 1l-1 2l1 4h-1h-2l-3 2v3l-2 1h-3l-2 1v2l-2 1h-3l-3 1l-2 1l-4 1l-1 2v2l-5 2l-8 2l-5 4h-2h-1l-3 2l-3 1h-5l-1 1l-1 1h-1l-1 2l-3 -1l-1 1h-4l-1 -3v-3l-1 -1l-1 -4l-1 -2h1v-3v-1v-2l-1 -2l-1 -1l-1 -2l-2 -2l-3 -4l-1 -4l-4 -4l-2 -1l-3 -4l-1 -4v-3l-3 -5l-2 -2l-3 -1l-1 -3v-1l-1 -3l-2 -1l-2 -4l-3 -4l-2 -3h-3l1 -3v-2l1 -2v-1l-2 3l-1 3l-1 3l-1 1l-2 -2l-2 -2l-4 -7l2 5l3 6l4 7l1 3l2 3l4 5l-1 1l1 3l5 5l1 1l2 5l-1 1l1 5l1 6l2 1l3 2l3 6l1 4l3 3l7 5l3 2l2 3l2 2l2 2l2 1l-1 2l-2 1l2 2l1 1l1 2l3 2h2l5 -1l5 -1l5 -2h2l2 -1h3h1l3 -1h2l3 -2h2v1l-1 3v3l-1 2l-1 5l-3 6l-3 6l-4 7l-4 6l-6 7l-5 4l-8 5l-4 4l-6 6l-1 2l-1 1l-4 2l-1 2l-2 1v3l-2 2l-1 4l-2 1l-2 7v2l3 2v1l-1 4v1v2l2 4l2 4l2 2v2v5l1 4v8l1 2l-2 4l-2 4l-3 3l-4 2l-6 2l-6 5l-2 1l-3 4l-2 1v3l2 4l1 3v2l1 -1v5l-1 3l1 1l-1 2l-2 1l-4 2l-6 3l-2 2v2h2l-1 3l-1 3l-1 5l-1 2l-3 2l-1 1l-2 3l-2 2l-3 4l-5 5l-4 3l-4 2l-5 2h-2l-1 2l-3 -1l-3 1l-5 -1l-3 1l-2 -1l-5 2l-5 1l-3 2h-2l-2 -2h-2l-2 -2v1l-1 -2v-3l-1 -3l1 -1v-4l-3 -4l-3 -5l-3 -6l-4 -4l-2 -4l-1 -4l-1 -4l-2 -8v-6l-1 -2l-2 -3l-2 -4l-3 -6l-1 -3l-4 -5v-3l-1 -4l1 -4l2 -5v-2l2 -4l1 -2l3 -4l1 -2l1 -4l-1 -2l-1 -2l-1 -3l-2 -3l1 -1l1 -2l-1 -5l-1 -3l-3 -4l1 -1l-1 -1l-1 -4l-5 -5l-5 -5l-3 -4l-3 -5v-2l1 -2l1 -3l1 -4v-1l1 -5l1 -4l-2 -4l-2 -1l-1 -2h-2l1 -2l-6 2h-2l-2 1h-4l-2 -3l-2 -4l-3 -3h-4h-5h-4l-4 1l-8 3l-2 2l-5 1l-4 -1h-3l-3 -1h-3l-6 1l-4 1l-5 2h-1h-1l-5 -2l-5 -4l-4 -3l-3 -3h-2l-3 -2l-3 -3l-1 -2v-4l-2 -2l-2 -2l-2 -1l-1 -1v-2l-1 -1l-2 -1l-2 -2l-2 -1l-2 -1v-1l-1 -1v-1l-1 -4v-2l-2 -4l-2 -2l2 -1l2 -3l2 -3l-1 -2l2 -3v-5v-4l-1 -3l1 -2l-2 -3l-2 -2v-2v-2l2 -2l2 -2l-1 -2l2 -4l3 -3l2 -1l1 -3v-2l2 -3l3 -2l3 -5l3 -2l5 -1l4 -3l2 -1l4 -5l-1 -6l2 -4v-3l4 -3l5 -2l3 -3l4 -5l1 -3h4l3 2h5l5 1h2l5 -3h5l4 -3l4 -1l9 -1h8h3l4 -2h6l2 2l3 -1l6 -2l3 1v2l4 -1h1l-3 3v2l2 2l-1 4l-3 2l1 3h2l2 3h1l6 2h2h5l6 3l3 4l4 1l7 2l5 3l3 -2l2 -2l-1 -4l2 -2l3 -3h4l6 1l2 2h2l2 1h5l1 2h6l5 1l5 2l3 1l3 -2l2 -1l5 -1l3 1l2 2l1 -1l4 1h4l2 -1l2 -2h-1l2 -2l1 -4v-1h1l1 -5l3 -3v-4l1 -2l-2 -2l2 -2h-3l-4 -1l-4 3h-7l-4 -2h-6l-1 2h-4l-4 -2h-6l-3 -5l-3 -3l2 -4l-3 -2l5 -5h8l2 -4l10 1l6 -4l6 -1h8l9 3l7 2l6 -1l4 1l6 -3l1 -2l-2 -3l-3 -2l-2 -1l-2 -1l-7 -4l-5 -2l-5 -3l4 -1l4 -4l-3 -2l8 -2v-1h-5l-4 1l-3 2h-5l-4 2v3l3 1h5l-1 1l-6 1l-7 3l-2 -1l1 -2l-6 -2l1 -1l5 -1l-2 -1l-7 -2l-1 -2l-4 1l-2 3l-4 4v1l-2 1l-2 -1l-1 6l-3 3l-2 3l2 3l1 2l4 1l-1 2h-6l-2 2l-4 2l-2 -2v-1h-3l-2 -1l-6 2l3 2l-3 1h-2l-3 -2l-1 1l1 3l3 2l-2 1l3 2l2 2v3l-4 -2l1 3h-3l2 5h-4l-4 -2l-2 -4v-4l-2 -2l-3 -3v-1h-1v-2l-3 -1v-3v-3l1 -2h-1l-1 -1l-2 -1l-2 -1l-4 -2l-3 -2l-5 -2l-4 -3l1 -1l-2 -2v-1l-4 -1l-1 2l-2 -2v-1h1l1 -1l-4 -1l-4 2v3l-1 1l2 3l5 2l2 4l6 4h4l1 1l-2 1l5 2l4 2l4 2v1l-1 2l-2 -2l-5 -1l-2 3l4 2l-1 2l-2 1l-2 4h-3v-1l1 -3l2 -1l-2 -3l-2 -2l-2 -1l-1 -2l-4 -1l-2 -2h-4l-3 -3l-5 -3l-3 -3l-2 -5h-2l-5 -2l-2 1l-3 2l-2 1l-4 2l-10 -1l-7 2l-1 3v3l-5 3l-6 1v2l-3 2l-2 4l2 3l-3 3l-1 3l-4 1l-4 4h-6h-5l-3 1l-2 2h-2l-2 -2l-2 -3h-4l-2 1l-3 -1l-2 1v-4v-3l-2 -1l-2 -2l1 -3l2 -2v-2l1 -3v-2l-1 -2v-1v-4l-2 -2l7 -4l6 1h7l5 1h4h8l3 -3l1 -10l-5 -5l-4 -3l-7 -2l-1 -3l7 -2l8 2l-2 -6l5 2l12 -4l1 -4l5 -1l4 -1l2 -1l5 -7l6 -3l5 1l1 -1l4 -1l1 1l3 -2l-1 -2v-3l-2 -3l-1 -5l1 -1l2 -2h4l2 -1l4 -2v3l-2 2l1 1l3 1l-2 2l-1 -1l-4 4l2 2v2l5 1v2l5 -1l3 -1l5 2l3 1l3 -1l8 -3l6 -1l5 1v1h5l1 -2l7 -2l-1 -4v-4l3 -3l5 -2l4 4h4l1 -4v-3l-2 1l-3 -2v-3l6 -1l6 -1l6 1h5l6 -3l-6 -3l-9 1l-9 2l-8 1l-3 -3l-4 -2l1 -5l-3 -4l3 -3l4 -3l12 -6l3 -1l-1 -2l-6 -2l-9 1l-5 4l1 3l-8 4l-10 4l-3 7l3 4l5 3l-5 5l-5 1l-2 9l-3 4h-6l-3 4h-5l-2 -5l-4 -5l-4 -7l-3 -3l-10 5l-7 2l-7 -3l-1 -5l-2 -12l5 -3l13 -4l10 -5l9 -7l12 -10l8 -4l14 -6l11 -2h8l8 -4h9l9 -1l15 4l-6 1l6 3l5 -2l8 3l14 2l18 5l4 3l1 3l-6 3l-8 1l-22 -4l-4 1l8 3l1 8l6 1l4 2l1 -3l-3 -2l3 -2l12 3l4 -1l-3 -3l11 -5h5l5 2l3 -4l-5 -3l3 -3l-4 -3l14 2l3 3h-6v3l4 2l7 -1l2 -4l10 -2l18 -4h3l-5 3l7 1l3 -2h10l7 -2l6 3l5 -4l-5 -3l3 -1l15 1l6 2l19 6l3 -3l-5 -3v-1h-6l1 -3l-2 -4l-1 -1l10 -5l3 -4l4 -1l13 1l1 3l-5 4l3 2l2 3l-1 7l5 3l-2 3l-10 7l6 1l2 -2l6 -1l1 -2l4 -3l-3 -3l3 -3h-6l-1 -3l4 -5l-6 -4l8 -4l-1 -3h3l2 3l-2 4l6 1l-2 -3l8 -2l10 -1l9 3l-4 -4v-5l8 -1h12l11 -1l-4 -2l6 -4h6l9 -2l14 -1l1 -1l13 -1l4 1l12 -2h9l1 -2l5 -2l12 -2l8 1l-6 1l11 1l1 3l5 -2h14l12 3l4 2l-2 2l-5 2l-13 3l-4 1l6 1l8 1l4 -1l3 3l2 -1l8 -1l16 1l1 2l21 1v-4l11 1h8l8 3l2 3l-3 2l7 4l7 2l5 -5l8 2l9 -1l9 1l4 -1l8 1l-3 -5l6 -2l46 3l4 3l13 4l20 -1l10 1l4 2v3l6 2l6 -1h9l10 1l9 -1l9 5l6 -2l-4 -3l2 -2l16 1h11l14 2l7 2zM0 90l12 4l13 5v3l3 1l-1 -3h14l10 5l-5 2l-9 1v5l-2 1h-4l-4 -2l-7 -2l-1 -2l-5 -1l-6 1l-3 -2l2 -2l-6 2l2 2l-3 2zM1146 229l2 3h2l2 2h-4l-1 4l-1 2l-2 1v2l2 4l5 1l3 3h7l8 -1l1 -1l-1 -4v-5l-3 -1l1 -4h-4l2 -4l4 1l5 -2l-4 -3l-1 -3l-4 2l-1 3l-1 -3l-1 -1l1 -2v-2l-6 -2l-3 -4l-2 -1v-2h4l1 -3l4 -1l4 1l1 -5l-1 -3h-5l-4 -1l-6 2l-4 1l-3 3l-5 1l-5 5l5 5l-1 3l6 6l3 3zM422 89l-3 2l-7 -1h-4l-7 -2l4 -2l4 -2l5 2l3 1l2 1l3 1zM1800 77v4h-5l-1 -1l6 -3zM0 77zM0 77h1h4l7 2l-5 2h-7v-4zM447 88v5l7 -4l6 3l-2 4l5 3l5 -4l4 -4v-5h7l8 1l7 2v3l-4 2l4 3l-1 2l-10 4l-7 1l-5 -2l-1 3l-5 4l-2 2l-5 4h-8l-4 2v3l-6 1l-6 4l-5 6l-2 3v6l7 1l2 5l3 4l7 -1l9 2l5 2l3 2l7 1l5 2l8 1h6l-1 5l1 5l4 5l7 5l4 -2l3 -5l-3 -8l-3 -2l8 -3l6 -3l2 -4v-3l-4 -4l-6 -4l6 -5l-2 -5l-2 -8l4 -1l9 2h5l4 -1l4 1l7 3l1 2l9 1v4l2 6l4 1l4 3l7 -3l5 -5l3 -3l4 5l6 6l6 6l-2 3l7 3l4 3l8 1l3 2l2 4l4 1l2 2l1 5l-4 2l-4 2l-8 2l-6 4l-9 1l-10 -1h-8h-5l-4 3l-7 3l-7 6l-6 5l5 -1l8 -6l10 -5h8l4 2l-5 4l2 5l2 4l6 2h8l5 -6l1 4l3 1l-6 4l-11 3l-5 2l-6 3h-4v-4l9 -4h-8h-6l1 2l-5 2l-5 2l-6 2l-2 3l-1 1v2l2 3h2l-1 -2l2 1l-1 2l-3 1h-3h-3l-2 1h-3l-5 1l8 -1l1 1l-7 2h-3v-1l-1 2h1l-1 3l-4 4v-1h-1l-2 -1l1 2l2 1v2l-2 2l-3 4l1 -4l-2 -2l-1 -4l-1 2l1 4l-3 -1l3 1l1 5l1 1l1 1v5l-3 4l-5 1l-3 3l-3 1l-2 2l-1 1l-6 3l-2 3l-3 3v3v4l2 4l2 4v2l3 6v3l-1 2l-1 3l-1 1l-3 -1l-1 -2l-2 -1l-2 -5l-3 -3v-2l1 -4l-2 -3l-4 -4h-1l-6 2l-3 -3l-3 -1l-6 1l-4 -1h-4l-2 1l1 2v2l1 1h-1l-2 -1l-2 1h-3l-4 -2h-4l-4 -1h-3l-4 2l-5 3l-5 2l-3 3l-1 2v4v2l1 2l-2 4l-1 4v6v3l1 3l1 2l1 4l3 4l2 2l2 3l5 1l2 2l4 -1l4 -1l4 -1h3l3 -2l1 -3l1 -5l1 -1l3 -1l5 -1h5l3 -1l1 1v3l-3 3l-1 3l1 1l-1 2l-1 4l-1 -2h-1v1v2v2v1l-1 1l1 1l-1 2l-1 2h-1l-1 2h2h2v1l1 -1h2h1h2h3h1l1 -1h2l1 1l1 -1h1l2 1h1l2 1l1 1l2 1l1 1v2v1l-1 2l-1 2v2l1 2v2h-1l-1 3l1 1l-1 1v1l1 1l1 3l2 2l2 2l2 2v1h2l2 1h2l2 -2l3 -1l2 -1h3v1h2l3 1l1 1l2 2h3l4 -4h2v-2l1 -4l2 -2l4 -1v-1l4 1l4 -3l2 -1l2 -2h2l1 1l-1 2v1l-3 1l2 2v3l-2 3l2 4l2 -1l1 -3l-2 -2v-4l6 -2v-2l1 -2l2 4h4l3 3v1h5h5l3 2l4 1l2 -2v-1l7 -1h6l-5 2l2 2l4 1l4 2l1 4h2l2 1l4 2l3 3v3h2l2 2l2 2l6 1l1 -1h4l5 1l2 1l4 1l5 4l1 2h1l2 3l2 8l3 1v4l-3 4l1 1l9 1v5l4 -3l6 2l8 3l3 3l-1 2l6 -1l10 3l7 -1l7 5l7 5l4 2h4l2 1l2 7v3l-2 8l-2 3l-7 7l-3 6l-4 4h-1l-2 4l1 9l-2 8v3l-2 2l-1 7l-5 7l-1 5l-4 2l-1 3h-5l-8 2l-4 2l-5 1l-6 4l-4 5l-1 4l1 3l-1 5l-1 2l-4 3l-5 9l-5 4l-3 2l-3 5l-3 3l-2 3l-6 3l-3 -1h-3l-5 -2h-3l-3 -2v2l6 4l-1 4l3 2v3l-5 6l-7 3l-10 1l-6 -1l1 3l-1 4l1 2l-3 2l-5 1l-5 -2l-2 1l1 5l3 2l3 -2l2 3l-5 1l-4 3l-1 6l-1 2h-5l-3 3l-2 4l5 3l5 1l-2 5l-6 2l-3 6l-5 2l-2 3l2 5l3 3l-2 -1h-4l-3 2l-4 1l-1 5h-2l-6 -1l-6 -4l-6 -3l-1 -3l1 -3l-2 -3l-1 -9l2 -4l5 -4l-7 -2l5 -4l1 -8l6 1l2 -10l-3 -1l-2 6l-3 -1l2 -7l2 -9l2 -4l-2 -5v-5h2l3 -8l4 -8l2 -8l-1 -7l1 -5v-6l2 -6l1 -9l2 -11l2 -11l-1 -8l-1 -7l-5 -3v-2l-10 -5l-9 -6l-4 -3l-2 -4l1 -1l-5 -7l-4 -9l-5 -10l-2 -2l-2 -4l-4 -3l-3 -2l1 -3l-2 -4l2 -4l3 -3l3 -4l-1 -2l-2 2l-3 -2l1 -1l-1 -5h2l1 -4l2 -3v-2l2 -1l4 -2l-1 -1l2 -1v-2l1 -2h2l2 -4l2 -2l-1 -1v-3l-1 -5l1 -1v-4l-2 -3l-2 -2l-1 -2l1 -2h-1l-1 -2l-3 -1h-2l-1 2l-2 1l-1 1v1l2 2l-1 1l-1 1h-2l-1 -3l-1 1l-2 -1l-1 -2h-2h-1h-2v1l-1 -1l-3 -1l-1 -1l1 -1v-1l-2 -1l-2 -1l-1 -1l-1 -2h-1v1l-1 1l-1 -1l-1 -1l-1 -1v-1l1 -2h-2l1 -1l-1 -2l-3 -2l-1 -2l-2 -1l-2 -3h1v-1l-2 -1l-1 1h-2h-2l-2 -1l-3 -1l-1 -1l-3 -1h-3l-2 -1l-3 -2l-6 -5l-2 -2l-4 -1h-3l-4 2l-3 1l-3 -2l-4 -1l-5 -2l-3 -1l-6 -2l-4 -2l-2 -2h-2l-5 -1l-3 -3l-5 -3l-2 -3l-2 -2l2 -1l-1 -1l2 -1v-2l-2 -2v-2l-2 -3l-5 -5l-5 -4l-2 -3l-4 -2l-1 -1l1 -3l-3 -1l-3 -3l-1 -3l-3 -1l-3 -2l-2 -3v-1l-3 -4l-2 -4v-2l-3 -2h-2l-3 -1l-1 2l1 2l1 4l1 2l4 4l1 1h1v2h1l1 3l2 1l1 2l3 3l2 4l1 3l1 2l1 3h2l2 2l2 2v1l-2 2h-1l-1 -3l-4 -3l-3 -2l-3 -2v-3l-1 -3l-2 -2l-3 -2l-1 1l-1 -2l-3 -1l-3 -3h2l2 -2v-2l-4 -3l-3 -2l-1 -3l-2 -3l-3 -4l-2 -5v-2l-4 -3l-2 -1l-1 -1h-2l-2 -2h-5l-1 -1l-1 -3l-5 -5l-4 -7v-1l-2 -2l-4 -4v-4l-3 -3l1 -4v-4l-2 -4l2 -5l1 -9v-6l-2 -5l-1 -2v-1l7 2l3 5l1 -2l-1 -4l-1 -4h-1l-10 -5l-3 -2l-9 -2l-3 -5l1 -3l-7 -2l-1 -4l-6 -3v-3l-2 -2l-5 -1l-1 -5l-7 -4l-2 -5h-5h-8l-6 -2l-10 -5l-5 -1l-9 -1h-7l-10 -2l-6 -2l-5 1l1 3h-3l-6 1l-4 2l-6 1v-3l2 -5l5 -1l-1 -1l-6 2l-4 4l-7 3l4 3l-5 3l-6 2l-5 2l-1 2l-8 3l-1 2l-6 2h-3l-5 1l-5 2l-4 2l-9 1l-1 -1l6 -2l5 -2l5 -2l6 -1l3 -2l7 -3l1 -1l3 -2l1 -4l3 -3l-6 2l-2 -1l-2 2l-4 -3l-1 2l-2 -2l-5 2h-3v-3l1 -2l-4 -2l-6 1l-4 -2l-4 -2v-2l-4 -2l2 -3l4 -3l2 -3h4l4 1l4 -3l3 1l4 -2l-1 -2l-3 -1l4 -2h-3l-5 1l-2 1l-4 -1l-7 1l-7 -1l-2 -2l-7 -3l7 -2l12 -3h4l-1 3l11 -1l-4 -3l-7 -2l-3 -2l-5 -2l-7 -2l3 -2l9 -1l6 -2l1 -2l5 -3h5l10 -2h4l8 -3l8 1l3 3l3 -1h8v1l7 1l5 -1l11 2h10l3 1l7 -1l8 2h5l9 2l8 2l5 1l5 -3l6 -1h7l8 -2l8 -1l3 2l4 -1l1 -2h4l8 5l7 -4l1 4l6 -1l2 -1h6l7 2l12 2l7 1l5 -1l7 3l-8 2l10 2l13 -1l4 -1l6 3l5 -2l-5 -3l3 -1h6l4 -1l4 1l5 3h6l9 2l7 -1h8l-1 -3l5 -1l7 2v5l4 -4h4l2 -5l-6 -3l-5 -2v-6l6 -4l7 1l5 2l6 6l-4 2l9 2zM329 69l-2 3l11 -2l7 3l5 -3l5 2l4 5l3 -2l-4 -5l4 -1l5 1l6 2l3 5l2 3l8 3l9 2v2h-9l4 2l-2 2l-9 -1l-9 -1h-6l-9 2l-15 1h-7l-2 -2l-7 -1h-5l-6 -4h4l7 -1h7l7 -1l-10 -1h-10h-8l-2 -2l11 -2l-7 1l-9 -2l4 -4l4 -2l13 -3l5 1zM377 68l-4 3l-8 -3l2 -1h7l3 1zM518 69l1 2h-6h-5h-5h-2l-5 -3v-1l2 -1l12 1l8 2zM467 69l4 3l5 -4l12 -2l9 5l-1 4l10 -2l5 -2l11 3l7 2l1 2l9 -1l5 3l12 2l4 2l5 5l-9 2l12 4l8 1l7 4l8 1l-2 3l-9 6l-6 -2l-8 -5l-6 1l-1 3l6 2l6 3l2 1l4 5l-2 4l-6 -2l-13 -4l7 5l5 3l1 1l-13 -2l-11 -3l-6 -2l2 -1l-8 -3l-7 -2v1l-15 1l-4 -2l4 -4h9h10l-1 -2l1 -3l7 -4l-2 -3l-2 -1l-7 -3l-10 -1l3 -2l-5 -3h-5l-4 -2l-2 2h-10l-18 -1l-10 -1l-8 -1l-5 -2l6 -2h-7l-2 -5l4 -5l5 -2l13 -1l-4 3zM398 66l6 1l9 -1l1 2l-4 2l7 2l-1 5l-8 2l-5 -1l-3 -2l-12 -4v-1h10l-6 -3l6 -2zM1618 69h-8l-10 -1h-1l5 -2h6l7 2l1 1zM434 71l-5 4h-6l-3 -5v-2l3 -2l4 -2h11l9 2l-7 4l-6 1zM298 78l-13 2l-3 -2l-12 -2l2 -2l4 -4l4 -3l-5 -3l17 -1l7 1h13l5 2l5 2l-6 1l-12 3l-6 4v2zM1654 60l-6 2l-8 -1l-9 -2l1 -1h9l13 2zM432 60l-3 2h-7l-6 -2l3 -2l7 -1l4 2l2 1zM1625 57l-4 4h-18l-8 1l-10 -3l3 -4l6 -1l13 1l18 2zM408 51l3 3v2l-2 4l-8 1l-5 -1v-3h-9v-4h6l7 -1h7l1 -1zM359 54l2 2l4 -1h6v3l-3 2l-16 1l-13 2h-8v-2l10 -2l-23 1l-7 -1l7 -5l5 -1l14 1l9 3l9 1l-7 -5l4 -2l5 1l2 2zM1188 81l-3 1l-17 -1l-1 -2l-9 -1l-1 -3l5 -1v-3l10 -4l-4 -1l12 -4l-2 -2l11 -3l17 -3l17 -1l8 -2l10 -1l3 2l-3 2l-18 2l-15 3l-16 4l-7 5l-8 5l1 4l10 4zM427 50l5 1h10l4 2l-1 2l6 1l3 1h7l7 1l8 -1l10 -1h8l6 2l1 2l-3 2l-8 1l-6 -1l-14 1h-11l-8 -1l-13 -1l-2 -3v-2l-5 -3h-11l-6 -2l2 -2l11 1zM319 47l-1 4l-4 1l-4 1l-10 2l-7 1l-7 -2l8 -3l10 -4l8 1l7 -1zM431 47l-2 1l-10 -1l-1 -1h10l3 1zM349 47l-9 1l-8 -2l4 -1l8 -1l7 1l-2 2zM1024 46l-12 2l-8 -1l3 -2l-3 -1l10 -1l2 2l8 1zM352 42l-6 1h-9v-1l6 -1h2l7 1zM421 45l-8 1l-4 -1l-2 -2v-2h6h3l6 2l-1 2zM400 43l2 2h-9l-8 -2h-11l5 -1l-6 -2v-2l9 1l14 2l4 2zM1425 43l-28 2l9 -6l4 -1l4 1l13 2l-2 2zM991 36l17 4l-13 2l-3 4l-4 1l-2 4h-6l-11 -3l4 -2l-7 -1l-10 -4l-4 -4l14 -2l3 2h7l2 -2h7l6 1zM1027 33l10 2l-7 2l-15 1l-15 -1l-1 -1h-7l-5 -3l15 -1l8 1l5 -1l12 1zM1156 32l-7 1h-5v1l-6 1l-5 -1l2 -2h-11l10 -1h8l1 1l2 -1l5 -1l8 1l-2 1zM1400 41h-11l-14 -1l-8 -2l-4 -4l-7 -1l13 -3l11 -1l9 2l12 5l-1 5zM465 37l6 1l-7 2l-9 4h-9l-10 -1l-6 -2v-2l4 -1h-9l-5 -2l-4 -2l4 -2l3 -2h6l-3 -1h12l6 2l9 1l8 1l4 4zM558 19l13 1h11l9 2v1l-13 2l-12 1l-4 1h11l-12 4l-8 1l-9 4l-10 1l-3 1h-16l7 1l-3 1l4 2l-5 2l-7 1l-3 2l-7 2l1 1h8l1 1l-14 3l-13 -1l-15 1l-7 -1h-9l-1 -3l9 -1l-2 -4h3l13 2l-7 -3l-8 -1l4 -2l9 -1l2 -2l-8 -2l-2 -2h14l4 1l8 -2l-11 -1h-18l-9 -1l-4 -2l-6 -2l-1 -1l8 -1l5 -1h10l8 -2h6l5 1l4 -2l7 -1l8 -1h16l2 1l15 -1h11h11zM765 17l31 4l-9 2l-20 1h-27l3 1l18 -1l15 2l9 -1l5 1l-6 3l13 -2l24 -2l15 1l3 3l-20 3l-3 1l-16 1h11l-5 4l-5 3l1 6l6 3h-8l-8 2l9 3l1 4h-5l6 5h-11l6 2l-2 2h-7h-7l6 4v2l-9 -2l-3 1l7 2l6 3l2 4l-9 1l-4 -2l-6 -3l2 3l-6 3h13h7l-13 5l-14 4l-14 1h-6l-5 2l-7 6l-11 3h-3l-7 2l-7 1l-4 3v3l-3 4l-8 4l2 3l-2 5l-3 5h-7l-7 -4h-10l-5 -3l-4 -5l-8 -6l-3 -3v-5l-7 -5l1 -3l-3 -2l5 -6l8 -2l2 -2l1 -4l-6 2l-3 1l-4 1l-6 -2l-1 -3l2 -3h5l10 1l-9 -3l-4 -2l-5 1l-4 -1l5 -5l-3 -2l-4 -3l-6 -6l-6 -1v-3l-13 -3h-11h-13l-13 1l-5 -2l-9 -3l13 -2h10l-21 -1l-11 -2v-2l19 -3l18 -2l2 -2l-13 -2l4 -2l18 -3l7 -1l-2 -2l12 -1l15 -1h15l6 2l13 -3l12 2h7l10 2l-11 -3v-2l17 -3h18l6 -2h18h40z"/></svg>
+              <p class="map-hint" role="status">Connect to the internet to see visitor locations.</p>
+            </div>
+          </div>
+        </section>
+      </div>
     </div>
   </div>
 </main>
 
 <footer class="site-footer container" id="siteFooter"></footer>
 
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script src="data/config.js"></script>
 <script src="data/news.js"></script>
 <script src="assets/js/app.js"></script>
-<!-- Busuanzi visitor counter (free, static-site compatible) -->
-<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 <script>buildHome()</script>
 </body>
 </html>

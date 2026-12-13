@@ -1,0 +1,169 @@
+/* Home additions share the existing typography, colors and section rhythm. */
+.home-right { min-width: 0; overflow-wrap: anywhere; }
+.selected-research, .home-news { margin-bottom: 40px; }
+/* Selected Research — compact bibliography, independent of Publications. */
+.research-list { list-style: none; }
+.research-list > li + li {
+  margin-top: 17px;
+  padding-top: 17px;
+  border-top: 1px solid var(--border);
+}
+.research-list h3 {
+  font: 400 16.5px/1.45 var(--serif);
+  color: var(--text);
+  text-wrap: pretty;
+}
+.research-list h3 strong { font-weight: 700; }
+.research-authors {
+  margin-block: 5px 3px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.research-authors > span, .research-authors > strong { white-space: nowrap; }
+.research-authors strong { color: var(--text); font-weight: 650; }
+.research-authors sup { font-size: .75em; line-height: 0; }
+.research-meta {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: 0 16px; color: var(--muted); font-size: 13px;
+}
+.research-meta em { color: var(--text); font-style: normal; font-weight: 500; }
+.research-meta a {
+  white-space: nowrap; text-underline-offset: 3px;
+  padding-block: 5px; margin-block: -5px;
+}
+.research-meta a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (max-width: 580px) {
+  .research-list h3 { font-size: 16px; }
+  .research-meta { margin-top: 6px; }
+  .research-meta a { padding-block: 9px; margin-block: -9px; }
+}
+
+#newsToggle { font-size: 13.5px; }
+.home-news .news-list { max-height: none; overflow: visible; margin-bottom: 0; }
+#newsToggle {
+  background: none;
+  border: 0;
+  font-family: inherit;
+  color: var(--primary);
+  cursor: pointer;
+  padding: 9px 0;
+}
+#newsToggle:hover { text-decoration: underline; }
+
+@media (max-width: 768px) {
+  .page-content { padding-block: 24px 40px; }
+  .profile-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 16px;
+    text-align: left;
+    align-items: center;
+  }
+  .avatar { width: clamp(76px, 21vw, 108px); height: auto; aspect-ratio: 1; grid-row: 1 / 4; margin: 0; }
+  .profile-inst, .profile-title, .profile-name { margin-bottom: 0; }
+  .social-links { grid-column: 1 / -1; margin-top: 14px; justify-content: flex-start; }
+  .social-link { min-height: 36px; }
+  #newsToggle { line-height: 40px; }
+  .map-container { padding: 0; }
+}
+@media (max-width: 380px) {
+  .home-news .news-item { flex-direction: column; gap: 0; }
+}
+
+/* Desktop profile and main column share the original 1060px page width. */
+.page-content { width: calc(100% - 44px); }
+@media (max-width: 380px) {
+  .page-content { width: calc(100% - 28px); }
+}
+@media screen and (min-width: 1120px) {
+  :root {
+    --page-edge: max(22px, calc((100% - 1060px) / 2));
+    --intro-space: clamp(16px, calc(15vh - 60px), 44px);
+    --profile-top: calc(var(--nav-h) + var(--intro-space));
+  }
+  .page-content { padding-top: var(--intro-space); }
+  .home-right { grid-column: 2; }
+  .profile-card {
+    position: fixed;
+    left: var(--page-edge);
+    top: var(--profile-top);
+    width: 255px;
+    max-height: calc(100vh - var(--profile-top) - 16px);
+    max-height: calc(100dvh - var(--profile-top) - 16px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+    padding-block: 4px 6px;
+    scroll-padding-block: 6px;
+  }
+  .profile-card a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+  }
+  .site-footer {
+    width: calc(100% - var(--page-edge) - var(--page-edge) - 307px);
+    margin-right: var(--page-edge);
+    padding-inline: 0;
+  }
+}
+
+/* All demo styling is scoped to the homepage figure. */
+#penbot {
+  margin: 0 0 36px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.plotter-stage {
+  position: relative;
+  aspect-ratio: 2.04;
+  background: radial-gradient(ellipse at 50% 45%, #fcfbf8 5%, #f3f0ea 75%, #ede9e2 100%);
+}
+[data-theme=dark] .plotter-stage {
+  background: radial-gradient(ellipse at 50% 45%, #403f3b 5%, #2d2c2a 78%, #242421 100%);
+}
+#penbot canvas {
+  display: block; position: absolute; inset: 0; width: 100%; height: 100%;
+  cursor: grab; touch-action: pan-y; outline-offset: -3px;
+}
+#penbot canvas:active { cursor: grabbing; }
+#penbot .plotter-view {
+  position: absolute; top: 10px; right: 14px; color: var(--muted); font-size: 12px;
+  pointer-events: none;
+}
+#penbot button {
+  border: none; background: transparent; font: inherit; color: inherit;
+  cursor: pointer; line-height: 1.3; min-height: 34px; padding: 0 7px; border-radius: var(--radius-sm);
+}
+#penbot button:hover { color: var(--primary); }
+#penbot [data-view] { pointer-events: auto; color: var(--primary); background: var(--bg-card); }
+#penbot figcaption {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 6px 16px; padding: 7px 12px;
+  border-top: 1px solid var(--border); color: var(--muted); font-size: 13px;
+}
+#penbot .plotter-model { font-size: 13px; font-weight: 500; color: var(--text); white-space: nowrap; }
+#penbot .plotter-playback { display: flex; align-items: center; flex: 1; min-width: 157px; }
+#penbot [data-speed] { min-width: 46px; font-variant-numeric: tabular-nums; }
+#penbot button svg { display: block; }
+#penbot [data-play] { color: var(--primary); }
+#penbot input {
+  flex:1; width: 0; min-width: 32px; cursor: pointer; height: 34px;
+  margin-inline: 9px 5px; accent-color: var(--primary); background: transparent;
+}
+#penbot input::-webkit-slider-runnable-track {
+  height: 4px; border-radius: 4px;
+  background: linear-gradient(to right, var(--primary) var(--filled,0%), var(--border) var(--filled,0%));
+}
+#penbot input::-webkit-slider-thumb { margin-top: -5.5px; }
+@media (max-width: 580px) {
+  .plotter-stage { aspect-ratio: 1.62; }
+  #penbot .plotter-view { top: 4px; right: 8px; }
+  #penbot figcaption { padding: 4px 6px; gap: 0 3px; }
+  #penbot .plotter-model { font-size: 12px; padding-inline: 4px; }
+  #penbot button { min-height: 40px; }
+  #penbot input { margin-inline: 4px; }
+}

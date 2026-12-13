@@ -10,6 +10,7 @@ const CONFIG = {
 
   // Profile photo — place your image at assets/img/avatar.jpg
   avatar: "assets/img/avatar.jpg",
+  avatarSmall: "assets/img/avatar-small.webp",  // Compressed profile image for the homepage
 
   // CV PDF — place your file at files/resume.pdf
   resumePDF: "files/cv.pdf",
