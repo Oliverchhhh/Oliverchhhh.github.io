@@ -4,6 +4,10 @@
 
 const NEWS = [
   {
+    date: "2026-12",
+    text: "Our paper [HORIZON](https://arxiv.org/abs/2606.05143) has been accepted to <strong>ICLR 2027</strong>!",
+  },
+  {
     date: "2026-08",
     text: "In the coming year, I will be conducting teaching assistance at a junior high school in Xinjiang Uyghur Autonomous Region. If you have a passion for public welfare and wish to contribute your efforts (by donating items, money, or participating in online or offline talks), please feel free to contact me.",
   },
